@@ -1,0 +1,10 @@
+# Fixed before looking at test results. Change run_name for a different protocol.
+run_name: exposure_correctness_v1
+layers: [-1]
+rank: 8
+random_subspaces: 5
+seed: 42
+batch_size: 4
+shard_size: 100
+max_sequence_length: 256
+bootstrap_samples: 1000

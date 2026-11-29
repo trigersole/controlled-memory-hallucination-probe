@@ -1,5 +1,10 @@
 # Controlled-memory PEFT probe
 
+For the **fictional-LoRA exposure × answer correctness experiment**, see
+[EXPOSURE_CORRECTNESS.md](EXPOSURE_CORRECTNESS.md). It reuses the trained A/B adapters,
+replays matched correct/wrong answers, and compares learned subspaces with random
+subspaces, update magnitude, length and likelihood controls. No new LoRA training is needed.
+
 For the independent **TriviaQA LoRA activation-shift correctness experiment**, see
 [FACTUAL_SHIFT.md](FACTUAL_SHIFT.md). It includes matched correct/incorrect LoRA
 controls, disjoint adapter A/B facts, frozen direction selection, and held-out/OOD
