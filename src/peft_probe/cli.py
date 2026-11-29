@@ -58,7 +58,9 @@ from .versioning import artifact_metadata
 
 
 def _parser() -> argparse.ArgumentParser:
-    parser = argparse.ArgumentParser(description="Controlled-memory PEFT probe experiment")
+    parser = argparse.ArgumentParser(
+        description="Controlled-memory PEFT probe experiment", allow_abbrev=False
+    )
     parser.add_argument("--config", default="configs/pilot.yaml", help="YAML experiment configuration")
     parser.add_argument(
         "--geometry-config",
