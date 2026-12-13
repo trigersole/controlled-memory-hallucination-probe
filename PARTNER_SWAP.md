@@ -9,13 +9,14 @@ Run these commands in the existing cluster clone.
 ```bash
 git fetch origin
 git switch experiment/partner-occupation-swap
+git merge --ff-only origin/experiment/partner-occupation-swap
 mkdir -p slurm/logs
 sbatch slurm/partner_swap.sbatch configs/pilot_llama2_retrain.yaml --seed 101
 ```
 
-The four serial GPU array tasks reuse the cluster pilot configuration, virtual environment and PEFT overlay. Seed 101 draws a fresh set of families. Each task has the same time limit and checkpoint behavior as the previous study. Resubmitting the same command reuses completed work. Append `--smoke` for four families and one epoch in a separate output directory.
+The launcher submits one job that runs all four training conditions sequentially on one GPU. It reuses the cluster pilot configuration, virtual environment and PEFT overlay. Seed 101 draws a fresh set of families. The 5-hour-50-minute wall time applies to the entire allocation. If it expires, repeat the same `sbatch` command to resume from saved training checkpoints and completed family evaluations. The job logs use `slurm/logs/partner-swap-<jobid>.out` and `.err`. Append `--smoke` for four families and one epoch in a separate output directory.
 
-Once all four tasks succeed, read the report.
+Once all four conditions finish, read the report.
 
 ```bash
 cat outputs/llama2_7b_fictional_retrain/partner_swap_v1/full/seed101_n128/REPORT.md
